@@ -12,51 +12,12 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 Ce projet vise à créer un modèle capable de détecter en temps réel des situations critiques à partir de signaux biométriques (rythme cardiaque, accélération, etc.), sans nécessiter d'action manuelle de l'utilisateur.
 
 ---
-
-## 🧠 Problématique
-
-Détecter des patterns comme :
-- Chute brutale
-- Immobilité prolongée après un choc
-- Anomalie cardiaque soudaine
-- Variation anormale des signes vitaux
-
----
-
-## 🏗️ Architecture du projet
-
-```
-win-ml/
-│
-├── data/                       # Données brutes, traitées et synthétiques
-│   ├── raw/
-│   ├── processed/
-│   └── synthetic/
-│
-├── notebooks/                   # Explorations et prototypes
-│
-├── src/                         # Code source principal
-│   ├── data/                    # Génération et prétraitement
-│   ├── features/                 # Extraction de caractéristiques
-│   ├── models/                   # Modèles ML (entraînement, prédiction)
-│   └── api/                      # Future API
-│
-├── tests/                        # Tests unitaires
-├── models_saved/                 # Modèles entraînés
-└── config/                       # Fichiers de configuration
-```
-
----
-
-## 🧪 Phase 1 : Simulation & Preuve de concept
-
-En attendant l'intégration hardware, nous travaillons avec :
-
-# 🫀 vital-signs-ai
+# 🫀 Viral Signs AI (viral-signs-ai)
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
 
 Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
@@ -103,7 +64,7 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 ## 🧱 Structure du projet
 
 ```
-vital-signs-ai/
+viral-signs-ai/
 ├── data/                 # Données brutes, traitées et synthétiques
 │   ├── raw/
 │   ├── processed/
@@ -147,12 +108,12 @@ Exemple:
 
 ```
 project:
-	name: vital-signs-ai
-	seed: 42
+  name: viral-signs-ai
+  seed: 42
 
 data:
-	sample_rate_hz: 50
-	window_seconds: 5
+  sample_rate_hz: 50
+  window_seconds: 5
 ```
 
 ---
@@ -178,6 +139,7 @@ anomalies = detector.predict(df)
 - Python
 - Pandas
 - scikit-learn
+- NumPy
 
 ---
 
@@ -203,3 +165,4 @@ Projet en construction. Toute idée ou PR est bienvenue !
 ## 📄 Licence
 
 Licence **MIT**.
+detector = AnomalyDetector()
