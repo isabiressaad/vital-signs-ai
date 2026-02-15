@@ -11,13 +11,6 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 
 Ce projet vise à créer un modèle capable de détecter en temps réel des situations critiques à partir de signaux biométriques (rythme cardiaque, accélération, etc.), sans nécessiter d'action manuelle de l'utilisateur.
 
----
-# 🫀 Viral Signs AI (viral-signs-ai)
-
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
 # 🫀 Viral Signs AI (viral-signs-ai)
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -26,68 +19,36 @@ Ce projet vise à créer un modèle capable de détecter en temps réel des situ
 ![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
 
-Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
+Bracelet autonome de détection d’anomalies vitales (chute, malaise, arrêt cardiaque) **sans application ni bouton** en usage normal.
 
-> 🚧 **Phase actuelle** : noyau ML sur données synthétiques avant intégration hardware.
+## ✅ Fait (réel et opérationnel)
 
----
+- Schéma de données canonique (Parquet)
+- Ingestion + validation du schéma
+- Fenêtrage temporel + extraction de features
+- Entraînement baseline (chute/immobilité/cardiaque)
+- Dataset builder (synthétique) + conversion CSV → Parquet
+- Tests unitaires passants
 
-## 🧪 Aperçu
-# 🫀 Viral Signs AI (viral-signs-ai)
+## 🛠️ À faire (prochaines étapes produit)
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
+- Pipeline d’évaluation train/val (F1, recall, confusion matrix)
+- Export **edge** (ONNX/TFLite) + quantization
+- Script d’inférence temps réel (streaming windows)
+- Monitoring des faux positifs / faux négatifs
 
-Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
+## 🚀 Améliorations futures
 
-> 🚧 **Phase actuelle** : noyau ML sur données synthétiques avant intégration hardware.
-
----
-
-## 🧪 Aperçu
-
-> *(Ajoute une capture d’écran ou un GIF)*
-
-![Aperçu](./screenshots/app-preview.png)
-
----
-# 🫀 Viral Signs AI (viral-signs-ai)
-
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
-
-Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
-
-> ✅ Bracelet autonome : **pré‑configuré** et **sans application ni bouton** en usage normal.
-
----
-
-## 🧪 Aperçu
-
-> *(Ajoute une capture d’écran ou un GIF)*
-
-![Aperçu](./screenshots/app-preview.png)
-
----
-
-## ✅ Objectifs V1
-
-- Détection **chute**
-- Détection **anomalies cardiaques** (brady/tachycardie, HRV anormale)
-- Détection **immobilité prolongée**
-- Contraintes **embarqué** (modèles légers, export TFLite/ONNX)
+- Modèles séquentiels (LSTM/CNN 1D) pour chutes avancées
+- Personnalisation par utilisateur (profil normal)
+- Auto‑calibration capteurs + dérive batterie
+- Détection multi‑événements et règles d’alerte adaptatives
 
 ---
 
 ## 🧬 Data Schema (format canonique : Parquet)
 
-Chaque ligne représente **un échantillon horodaté**.
+Chaque ligne = **un échantillon horodaté**.
 
 ### Colonnes obligatoires
 
@@ -122,63 +83,25 @@ Chaque ligne représente **un échantillon horodaté**.
 | `label_immobile` | int8 | 0/1 |
 | `label_cardiac` | int8 | 0/1 |
 
-### Fréquences recommandées
-
-- Accéléromètre/Gyro : **50–100 Hz**
-- Fréquence cardiaque/Température/SpO2 : **1–25 Hz**
-- GPS : **à l’alerte** ou toutes les 5 min
-
 ---
 
-## ✨ Fonctionnalités existantes (actuelles)
+## 🧪 Dataset builder
 
-- Génération de données synthétiques (`src/data/generator.py`)
-- Extraction de features basiques (`src/features/extract.py`)
-- Détection d’anomalies simple (Isolation Forest)
-- Structure de projet standard ML + tests smoke
-
----
-
-## 🧱 Structure du projet
-
-```
-viral-signs-ai/
-├── data/                 # Données brutes, traitées et synthétiques
-│   ├── raw/
-│   ├── processed/
-│   └── synthetic/
-├── notebooks/            # Explorations et prototypes
-├── src/                  # Code source principal
-│   ├── api/              # API (placeholder)
-│   ├── data/             # Génération et prétraitement
-│   ├── features/         # Extraction de caractéristiques
-│   └── models/           # Modèles ML (entraînement, prédiction)
-├── tests/                # Tests unitaires
-├── models_saved/         # Modèles entraînés
-└── config/               # Fichiers de configuration
+```bash
+python scripts/build_dataset.py --output data/synthetic --devices 5 --minutes 10 --sample-rate 50
 ```
 
----
+```bash
+python scripts/convert_to_parquet.py --input data/raw --output data/processed
+```
 
-## 🛠️ Prérequis
-
-- Python 3.11+
-- pip
-
----
-
-## 🚀 Stack Technique
-
-- Python
-- Pandas
-- scikit-learn
-- NumPy
+```bash
+python scripts/validate_dataset.py --data data/processed
+```
 
 ---
 
 ## 🧪 Entraînement (pipeline)
-
-Exemple (Parquet) :
 
 ```bash
 python scripts/train_pipeline.py --data data/processed --output models_saved
@@ -186,17 +109,11 @@ python scripts/train_pipeline.py --data data/processed --output models_saved
 
 ---
 
-## 🔮 Roadmap
+## 📄 Licence
 
-- [x] Structure du projet
-- [ ] Schéma de données + pipeline ingestion
-- [ ] Détection chute (edge)
-- [ ] Détection anomalies cardiaques (edge)
-- [ ] Détection immobilité (edge)
-- [ ] Export modèles TFLite/ONNX
-
----
+Licence **MIT**.
 
 ## 📄 Licence
 
 Licence **MIT**.
+```
