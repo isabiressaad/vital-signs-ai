@@ -33,6 +33,21 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 ---
 
 ## 🧪 Aperçu
+# 🫀 Viral Signs AI (viral-signs-ai)
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
+
+Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
+
+> 🚧 **Phase actuelle** : noyau ML sur données synthétiques avant intégration hardware.
+
+---
+
+## 🧪 Aperçu
 
 > *(Ajoute une capture d’écran ou un GIF)*
 
@@ -171,4 +186,3 @@ Projet en construction. Toute idée ou PR est bienvenue !
 ## 📄 Licence
 
 Licence **MIT**.
-```python
