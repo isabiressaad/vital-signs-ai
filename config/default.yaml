@@ -1,0 +1,7 @@
+project:
+  name: vital-signs-ai
+  seed: 42
+
+data:
+  sample_rate_hz: 50
+  window_seconds: 5

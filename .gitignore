@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data artifacts
+data/processed/
+data/synthetic/
+models_saved/
+
+# OS
+.DS_Store
+Thumbs.db
