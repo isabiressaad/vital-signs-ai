@@ -27,19 +27,23 @@ Détecter des patterns comme :
 
 ```
 win-ml/
-├── data/               # Données brutes, traitées et synthétiques
+│
+├── data/                       # Données brutes, traitées et synthétiques
 │   ├── raw/
 │   ├── processed/
 │   └── synthetic/
-├── notebooks/          # Explorations et prototypes
-├── src/                # Code source principal
-│   ├── data/           # Génération et prétraitement
-│   ├── features/       # Extraction de caractéristiques
-│   ├── models/         # Modèles ML (entraînement, prédiction)
-│   └── api/            # Future API
-├── tests/              # Tests unitaires
-├── models_saved/       # Modèles entraînés
-└── config/             # Fichiers de configuration
+│
+├── notebooks/                   # Explorations et prototypes
+│
+├── src/                         # Code source principal
+│   ├── data/                    # Génération et prétraitement
+│   ├── features/                 # Extraction de caractéristiques
+│   ├── models/                   # Modèles ML (entraînement, prédiction)
+│   └── api/                      # Future API
+│
+├── tests/                        # Tests unitaires
+├── models_saved/                 # Modèles entraînés
+└── config/                       # Fichiers de configuration
 ```
 
 ---
@@ -114,4 +118,4 @@ Projet en cours de construction. Toute idée ou PR est bienvenue !
 MIT
 ```
 
-Prêt à être copié-collé dans ton fichier `README.md` 🚀
+Ce README est maintenant parfaitement aligné et structuré ! Bon courage pour ton projet 💪
