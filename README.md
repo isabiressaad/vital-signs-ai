@@ -176,6 +176,16 @@ viral-signs-ai/
 
 ---
 
+## 🧪 Entraînement (pipeline)
+
+Exemple (Parquet) :
+
+```bash
+python scripts/train_pipeline.py --data data/processed --output models_saved
+```
+
+---
+
 ## 🔮 Roadmap
 
 - [x] Structure du projet
