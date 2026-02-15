@@ -54,6 +54,81 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 ![Aperçu](./screenshots/app-preview.png)
 
 ---
+# 🫀 Viral Signs AI (viral-signs-ai)
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
+
+Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chutes, arrêts cardiaques, détresse) à partir de données de bracelets connectés.
+
+> ✅ Bracelet autonome : **pré‑configuré** et **sans application ni bouton** en usage normal.
+
+---
+
+## 🧪 Aperçu
+
+> *(Ajoute une capture d’écran ou un GIF)*
+
+![Aperçu](./screenshots/app-preview.png)
+
+---
+
+## ✅ Objectifs V1
+
+- Détection **chute**
+- Détection **anomalies cardiaques** (brady/tachycardie, HRV anormale)
+- Détection **immobilité prolongée**
+- Contraintes **embarqué** (modèles légers, export TFLite/ONNX)
+
+---
+
+## 🧬 Data Schema (format canonique : Parquet)
+
+Chaque ligne représente **un échantillon horodaté**.
+
+### Colonnes obligatoires
+
+| Colonne | Type | Unité | Description |
+|---|---|---|---|
+| `timestamp` | int64 | ms (epoch) | Horodatage échantillon |
+| `device_id` | string | — | Identifiant bracelet |
+| `accel_x` | float32 | g | Accélération axe X |
+| `accel_y` | float32 | g | Accélération axe Y |
+| `accel_z` | float32 | g | Accélération axe Z |
+| `gyro_x` | float32 | deg/s | Gyroscope axe X |
+| `gyro_y` | float32 | deg/s | Gyroscope axe Y |
+| `gyro_z` | float32 | deg/s | Gyroscope axe Z |
+| `heart_rate_bpm` | float32 | bpm | Fréquence cardiaque |
+| `skin_temp_c` | float32 | °C | Température cutanée |
+| `battery_pct` | float32 | % | Batterie |
+
+### Colonnes optionnelles
+
+| Colonne | Type | Unité | Description |
+|---|---|---|---|
+| `spo2_pct` | float32 | % | Saturation oxygène |
+| `gps_lat` | float64 | deg | Latitude |
+| `gps_lon` | float64 | deg | Longitude |
+| `hrv_ms` | float32 | ms | HRV (si calculé) |
+
+### Labels (si dataset supervisé)
+
+| Colonne | Type | Valeurs |
+|---|---|---|
+| `label_fall` | int8 | 0/1 |
+| `label_immobile` | int8 | 0/1 |
+| `label_cardiac` | int8 | 0/1 |
+
+### Fréquences recommandées
+
+- Accéléromètre/Gyro : **50–100 Hz**
+- Fréquence cardiaque/Température/SpO2 : **1–25 Hz**
+- GPS : **à l’alerte** ou toutes les 5 min
+
+---
 
 ## ✨ Fonctionnalités existantes (actuelles)
 
@@ -61,24 +136,6 @@ Moteur d'intelligence artificielle pour la détection d'anomalies vitales (chute
 - Extraction de features basiques (`src/features/extract.py`)
 - Détection d’anomalies simple (Isolation Forest)
 - Structure de projet standard ML + tests smoke
-
----
-
-## ✅ Fonctionnalités nécessaires (prioritaires)
-
-- Génération de données plus réalistes (bruit, dérives, événements)
-- Feature engineering avancé (HRV, fenêtres glissantes, stats robustes)
-- Pipeline d’entraînement/évaluation reproductible
-- Sauvegarde/chargement de modèles
-
----
-
-## ✨ Fonctionnalités valeur ajoutée
-
-- Détection multi‑événements (chute, immobilité, arythmie)
-- API temps réel (FastAPI)
-- Dashboard de monitoring
-- Optimisation embarquée (TensorFlow Lite / ONNX)
 
 ---
 
@@ -110,51 +167,6 @@ viral-signs-ai/
 
 ---
 
-## 🛠️ Lancement
-
-```bash
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-
-pip install -r requirements.txt
-```
-
----
-
-## ⚙️ Configuration
-
-Fichier: `config/default.yaml`
-
-Exemple:
-
-```
-project:
-  name: viral-signs-ai
-  seed: 42
-
-data:
-  sample_rate_hz: 50
-  window_seconds: 5
-```
-
----
-
-## 📊 Utilisation rapide
-
-```python
-from src.data.generator import generate_heart_rate_data
-from src.models.anomaly_detector import AnomalyDetector
-
-df = generate_heart_rate_data(n_samples=1000)
-
-detector = AnomalyDetector()
-detector.train(df)
-
-anomalies = detector.predict(df)
-```
-
----
-
 ## 🚀 Stack Technique
 
 - Python
@@ -167,19 +179,11 @@ anomalies = detector.predict(df)
 ## 🔮 Roadmap
 
 - [x] Structure du projet
-- [ ] Génération de données synthétiques réalistes
-- [ ] Extraction de features (HRV, accélération, etc.)
-- [ ] Modèle de détection de chute (seuils + ML)
-- [ ] Modèle de détection d'anomalies cardiaques
-- [ ] API REST légère
-- [ ] Tests avec premiers bracelets BLE
-- [ ] Optimisation embarquée (TensorFlow Lite)
-
----
-
-## 🤝 Contribution
-
-Projet en construction. Toute idée ou PR est bienvenue !
+- [ ] Schéma de données + pipeline ingestion
+- [ ] Détection chute (edge)
+- [ ] Détection anomalies cardiaques (edge)
+- [ ] Détection immobilité (edge)
+- [ ] Export modèles TFLite/ONNX
 
 ---
 
